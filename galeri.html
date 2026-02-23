@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Sekolahku - Galeri</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;900&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      font-family: 'Montserrat', sans-serif;
+      margin: 0;
+      background: #f0f4f8;
+      color: #333;
+    }
+    nav.navbar {
+      background: #023047;
+      position: fixed;
+      width: 100%;
+      z-index: 1000;
+    }
+    nav.navbar .navbar-brand {
+      font-weight: 900;
+      color: #ffb703;
+    }
+    nav.navbar .navbar-nav .nav-link {
+      color: #fff;
+      font-weight: 700;
+      transition: color 0.3s;
+    }
+    nav.navbar .navbar-nav .nav-link:hover,
+    nav.navbar .navbar-nav .nav-link.active {
+      color: #ffb703;
+    }
+    header.hero {
+      background: url('asset/img/gerbang.jpg') center center/cover no-repeat;
+      height: 50vh;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      color: white;
+      padding: 0 1rem;
+    }
+    header.hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: rgba(2, 48, 71, 0.7);
+      z-index: 0;
+    }
+    header.hero .content {
+      position: relative;
+      z-index: 1;
+      max-width: 700px;
+    }
+    header.hero h1 {
+      font-size: 3rem;
+      font-weight: 900;
+      margin-bottom: 1rem;
+      text-shadow: 2px 2px 8px rgba(0,0,0,0.7);
+    }
+    section.gallery {
+      max-width: 1000px;
+      margin: 3rem auto 5rem;
+      padding: 0 1rem;
+    }
+    section.gallery h2 {
+      color: #023047;
+      font-weight: 900;
+      margin-bottom: 2rem;
+      text-align: center;
+      letter-spacing: 1.5px;
+      position: relative;
+    }
+    section.gallery h2::after {
+      content: "";
+      display: block;
+      width: 60px;
+      height: 4px;
+      background: #ffb703;
+      margin: 0.5rem auto 0;
+      border-radius: 2px;
+    }
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit,minmax(250px,1fr));
+      gap: 1.5rem;
+    }
+    .gallery-item {
+      position: relative;
+      overflow: hidden;
+      border-radius: 12px;
+      box-shadow: 0 6px 15px rgba(0,0,0,0.1);
+      cursor: pointer;
+      background: white;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    .gallery-item:hover {
+      transform: scale(1.05);
+      box-shadow: 0 12px 30px rgba(0,0,0,0.2);
+    }
+    .gallery-item img {
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+      display: block;
+      border-radius: 12px;
+      transition: transform 0.3s ease;
+    }
+    .gallery-item:hover img {
+      transform: scale(1.1);
+    }
+    .gallery-caption {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: rgba(2,48,71,0.8);
+      color: #ffb703;
+      padding: 0.8rem 1rem;
+      font-weight: 700;
+      font-size: 1rem;
+      border-bottom-left-radius: 12px;
+      border-bottom-right-radius: 12px;
+      text-align: center;
+    }
+    footer.footer {
+      background: #023047;
+      color: #ffb703;
+      text-align: center;
+      padding: 1.5rem 1rem;
+      font-weight: 700;
+      margin-top: 3rem;
+    }
+    footer.footer a {
+      color: #ffb703;
+      margin: 0 0.5rem;
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    footer.footer a:hover {
+      text-decoration: none;
+      color: #fff;
+    }
+    @media(max-width: 768px){
+      header.hero h1 {
+        font-size: 2.2rem;
+      }
+      .gallery-item img {
+        height: 150px;
+      }
+    }
+  </style>
+</head>
+<body>
+<nav class="navbar navbar-expand-lg">
+  <div class="container">
+   <a class="navbar-brand d-flex align-items-center gap-2" href="index.html">
+  <img src="asset/img/logosklh.png" alt="Logo Sekolah" width="40" height="40" class="d-inline-block align-text-top rounded-circle" />
+  <span>SD NEGERI 1 SOKANANDI</span>
+</a>
+    <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+      <ul class="navbar-nav fs-5">
+        <li class="nav-item"><a class="nav-link" href="index.html">Beranda</a></li>
+        <li class="nav-item"><a class="nav-link active" href="galeri.html">Galeri</a></li>
+        <li class="nav-item"><a class="nav-link" href="berita.html">Berita</a></li>
+        <li class="nav-item"><a class="nav-link" href="kontak.html">Kontak</a></li>
+        <li class="nav-item"><a class="nav-link" href="profil.html">Tentang</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="content">
+    <h1>Galeri Sekolah</h1>
+    <p>Kumpulan foto kegiatan</p>
+  </div>
+</header>
+
+<section class="gallery">
+  <h2>Foto Kegiatan</h2>
+  <div class="gallery-grid">
+    <div class="gallery-item">
+      <img src="asset/img/bersihbersih.jpg" alt="Kegiatan bersih" />
+      <div class="gallery-caption">Kegiatan bersih bersih</div>
+    </div>
+    <div class="gallery-item">
+      <img src="asset/img/sokansabersholawat.jpg" alt="sholawat" />
+      <div class="gallery-caption">Sokansa bersholawat</div>
+    </div>
+    <div class="gallery-item">
+      <img src="asset/img/ngaji.jpg" alt="pesantren kilat" />
+      <div class="gallery-caption">pesantren ramadhan</div>
+    </div>
+    <div class="gallery-item">
+      <img src="asset/img/upacara.jpg" alt="Upacara Bendera" />
+      <div class="gallery-caption">Upacara Bendera</div>
+    </div>
+    <div class="gallery-item">
+      <img src="asset/img/sholawat.jpg" alt="pembiasaan baik" />
+      <div class="gallery-caption">Kegiatan Rutin Jumat Pagi senam dan bersholawat</div>
+    </div>
+    <div class="gallery-item">
+      <img src="asset/img/P5.jpg" alt="P5" />
+      <div class="gallery-caption">Kegiatan P5</div>
+    </div>
+  </div>
+</section>
+
+<div class="decor-bottom"></div>
+
+<footer class="footer">
+  &copy; 2024 SDN 1 Sokanandi |
+  <a href="https://www.instagram.com/sdn1sokanandi?igsh=eXNrcjk4emZtZ29l" target="_blank">Instagram</a>
+</footer>
+
+<script src="asset/bootstrap/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
+
